@@ -5,8 +5,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../table";
-import { Button } from "../button";
+} from "../components/ui/table";
+import { Button } from "../components/ui/button";
 
 export default function ToDoTable({
   tasks,

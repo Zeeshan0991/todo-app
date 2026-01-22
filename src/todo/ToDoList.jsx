@@ -1,8 +1,8 @@
 import { useState } from "react";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Card } from "../components/ui/card";
 
-import { Button } from "../button";
-import { Input } from "../input";
-import { Card } from "../card";
 
 import {
   Table,
@@ -11,20 +11,23 @@ import {
   TableRow,
   TableHead,
   TableCell,
-} from "../table";
+} from "../components/ui/table";
 
 import TaskDetailsDialog from "./TaskDetailsDialog";
 import { DialogDemo } from "./EditTaskDialog";
 
 export default function ToDoList() {
-  const [tasks, setTasks] = useState([]);
 
+  const [tasks, setTasks] = useState([]);
   const [form, setForm] = useState({
     name: "",
     description: "",
     priority: "",
     createdBy: "",
   });
+
+  
+
 
   const [selectedTask, setSelectedTask] = useState(null);
   const [openDetails, setOpenDetails] = useState(false);
@@ -40,7 +43,10 @@ export default function ToDoList() {
         createdAt: new Date().toLocaleString(),
       },
       ...tasks,
+
     ]);
+
+
 
     setForm({
       name: "",
@@ -87,11 +93,11 @@ export default function ToDoList() {
             onChange={(e) => setForm({ ...form, name: e.target.value })}
           />
           <Input
-            placeholder="Description"
-            value={form.description}
-            onChange={(e) =>
-              setForm({ ...form, description: e.target.value })
-            }
+            placeholder="Descriptions"
+   //         value={form.description}
+            //onChange={(e) =>
+            //  setForm({ ...form, description: e.target.value })
+          //  }
           />
           <Input
             placeholder="Priority"

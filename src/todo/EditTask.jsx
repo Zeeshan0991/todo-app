@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Card } from "../card";
-import { Input } from "../input";
-import { Button } from "../button";
+import { Card } from "../components/ui/card";
+import { Input } from "../components/ui/input";
+import { Button } from "../components/ui/button";
 
 export default function EditTask({ task, tasks, setTasks, onBack }) {
   const [form, setForm] = useState(task);
@@ -18,7 +18,7 @@ export default function EditTask({ task, tasks, setTasks, onBack }) {
       <Input value={form.name}
         onChange={(e) => setForm({ ...form, name: e.target.value })} />
 
-      <Input value={form.description}
+      <Input 
         onChange={(e) => setForm({ ...form, description: e.target.value })} />
 
       <Input value={form.priority}

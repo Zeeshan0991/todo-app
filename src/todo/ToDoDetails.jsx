@@ -1,5 +1,5 @@
-import { Card } from "../card";
-import { Button } from "../button";
+import { Card } from "../components/ui/card";
+import { Button } from "../components/ui/button";
 
 export default function ToDoDetails({ task, onBack }) {
   return (
