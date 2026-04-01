@@ -1,6 +1,6 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-export default function TaskDetailsDialog({ task, onClose }) {
+export default function TaskDetailsDialog({ task, open, onClose }) {
   if (!task) return null;
 
   return (
@@ -11,18 +11,10 @@ export default function TaskDetailsDialog({ task, onClose }) {
         </DialogHeader>
 
         <div className="space-y-2">
-          <p>
-            <strong>Title:</strong> {task.title}
-          </p>
-          <p>
-            <strong>Description:</strong> {task.description}
-          </p>
-          <p>
-            <strong>Priority:</strong> {task.priority}
-          </p>
-          <p>
-            <strong>Created By:</strong> {task.createdBy}
-          </p>
+          <p><strong>Title:</strong> {task.name}</p>
+          <p><strong>Description:</strong> {task.description}</p>
+          <p><strong>Priority:</strong> {task.priority}</p>
+          <p><strong>Created By:</strong> {task.createdBy}</p>
         </div>
       </DialogContent>
     </Dialog>
