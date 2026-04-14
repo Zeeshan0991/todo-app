@@ -23,12 +23,23 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+
+  /* New: Lane specific accent colors (v0 style) */
+  --color-lane-blue: 217 91% 60%;
+  --color-lane-amber: 38 92% 50%;
+  --color-lane-emerald: 152 69% 45%;
+  --color-lane-violet: 263 70% 60%;
+  --color-lane-pink: 330 81% 60%;
+  --color-lane-cyan: 183 85% 52%;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
+/* ====================== BASE LAYER ====================== */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -56,9 +67,9 @@
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 224 71% 9%;
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 224 71% 9%;
     --popover-foreground: 210 40% 98%;
     --primary: 210 40% 98%;
     --primary-foreground: 222.2 47.4% 11.2%;
@@ -80,6 +91,100 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Glassmorphism for top bar (v0 style) */
+  .glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+  }
+
+  .dark .glass {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+  }
+}
+
+/* ====================== COMPONENTS LAYER ====================== */
+@layer components {
+  .project-card-blue   { background: linear-gradient(135deg, #3b82f6, #1e40af); }
+  .project-card-amber  { background: linear-gradient(135deg, #f59e0b, #b45309); }
+  .project-card-emerald{ background: linear-gradient(135deg, #10b981, #047857); }
+  .project-card-violet { background: linear-gradient(135deg, #8b5cf6, #5b21b6); }
+  .project-card-pink   { background: linear-gradient(135deg, #ec4899, #9f1239); }
+  .project-card-cyan   { background: linear-gradient(135deg, #06b6d4, #164e63); }
+
+  .lane-blue   { --lane-color: hsl(var(--color-lane-blue)); }
+  .lane-amber  { --lane-color: hsl(var(--color-lane-amber)); }
+  .lane-emerald{ --lane-color: hsl(var(--color-lane-emerald)); }
+  .lane-violet { --lane-color: hsl(var(--color-lane-violet)); }
+  .lane-pink   { --lane-color: hsl(var(--color-lane-pink)); }
+  .lane-cyan   { --lane-color: hsl(var(--color-lane-cyan)); }
+
+  .lane-header {
+    background: linear-gradient(90deg, var(--lane-color), color-mix(in srgb, var(--lane-color) 70%, transparent));
+    border-bottom: 3px solid var(--lane-color);
+  }
+
+  .kanban-card {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .kanban-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  .dark .kanban-card:hover {
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+  }
+
+  .dragging {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+
+  .drag-over {
+    background-color: color-mix(in srgb, var(--lane-color) 15%, transparent);
+    border: 2px dashed var(--lane-color);
+  }
+
+  .kanban-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .kanban-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .kanban-scroll::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+}
+
+/* ====================== UTILITIES ====================== */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .premium-card {
+    @apply rounded-2xl shadow-sm border border-border overflow-hidden;
+  }
+
+  /* Icon glow — used on Layers icon and profile avatar in Topbar */
+  .icon-glow {
+    box-shadow:
+      0 2px 8px 0 rgba(139, 92, 246, 0.30),
+      0 0 0 2px rgba(139, 92, 246, 0.12);
+  }
+
+  .dark .icon-glow {
+    box-shadow:
+      0 2px 12px 0 rgba(167, 139, 250, 0.45),
+      0 0 0 2px rgba(167, 92, 246, 0.20);
   }
 }
